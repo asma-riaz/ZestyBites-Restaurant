@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zesty Bites | Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <h1 class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">Zesty <span>Bites</span></a></h1>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="contact.html" class="nav-cta">Reserve a Table</a></li>
+        <li id="authNavItem"></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+    </nav>
+  </header>
+
+  <div id="authGuard" style="display:flex;min-height:80vh;align-items:center;justify-content:center;">
+    <p style="color:var(--text-muted);font-size:14px;">Checking access…</p>
+  </div>
+
+  <div class="dash-wrap" id="dashContent" style="display:none;">
+
+    <div class="dash-topbar">
+      <div>
+        <div class="about-badge" style="margin-bottom:8px;">Admin Panel</div>
+        <h2 class="dash-title">Reservations Dashboard</h2>
+        <p class="dash-sub">All submitted reservations from the contact form</p>
+      </div>
+      <div class="dash-actions">
+        <input type="text" id="searchInput" placeholder="Search by name or email…" oninput="applyFilters()">
+        <select id="filterOccasion" onchange="applyFilters()">
+          <option value="">All Occasions</option>
+          <option>Casual Dinner</option>
+          <option>Anniversary</option>
+          <option>Birthday</option>
+          <option>Business Lunch</option>
+          <option>Wedding / Event</option>
+        </select>
+        <select id="filterGuests" onchange="applyFilters()">
+          <option value="">All Party Sizes</option>
+          <option>1 — 2 guests</option>
+          <option>3 — 4 guests</option>
+          <option>5 — 8 guests</option>
+          <option>9 — 15 guests</option>
+          <option>Private Event (16+)</option>
+        </select>
+        <button class="btn-danger" onclick="clearAll()">Clear All</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <span class="stat-card-num" id="statTotal">0</span>
+        <span class="stat-card-label">Total Reservations</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card-num" id="statToday">0</span>
+        <span class="stat-card-label">Submitted Today</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card-num" id="statGuests">0</span>
+        <span class="stat-card-label">Avg Party Size</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card-num" id="statTop">—</span>
+        <span class="stat-card-label">Top Occasion</span>
+      </div>
+    </div>
+
+    <div class="dash-table-wrap">
+      <table class="dash-table" id="dashTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th onclick="sortBy('name')" class="sortable">Name <span class="sort-icon">↕</span></th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th onclick="sortBy('email')" class="sortable">Email <span class="sort-icon">↕</span></th>
+            <th>Phone</th>
+            <th>Guests</th>
+            <th>Occasion</th>
+            <th>Preferences</th>
+            <th onclick="sortBy('time')" class="sortable">Submitted <span class="sort-icon">↕</span></th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="dashBody"></tbody>
+      </table>
+      <div class="dash-empty" id="dashEmpty" style="display:none;">
+        <p>No reservations yet. <a href="contact.html">Be the first to reserve!</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h2 class="logo">Zesty <span>Bites</span></h2>
+        <p>Bold flavour. No compromise.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="contact.html">Reserve</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="footer-info">
+        <p>12 Food Street, Gulberg III, Lahore</p>
+        <p>zesty@bites.pk</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Zesty Bites. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 class="modal-title">Reservation Details</h3>
+      <div id="modalContent"></div>
+      <button class="submit-btn" style="margin-top:20px;" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script>
+    var currentSort = { key: 'time', dir: -1 };
+    var filtered = [];
+
+    document.getElementById('hamburger').addEventListener('click', function () {
+      document.querySelector('.nav-links').classList.toggle('open');
+    });
+
+    window.addEventListener('DOMContentLoaded', function () {
+      authApplyNavbar();
+
+      /* GUARD: redirect non-admins to login */
+      if (!authIsAdmin()) {
+        window.location.href = 'login.html?next=dashboard.html';
+        return;
+      }
+
+      document.getElementById('authGuard').style.display = 'none';
+      document.getElementById('dashContent').style.display = 'block';
+      applyFilters();
+    });
+
+    function applyFilters() {
+      var q      = document.getElementById('searchInput').value.toLowerCase();
+      var occ    = document.getElementById('filterOccasion').value;
+      var guests = document.getElementById('filterGuests').value;
+
+      filtered = reservations.filter(function (r) {
+        var matchQ = !q || r.name.toLowerCase().includes(q) || r.email.toLowerCase().includes(q);
+        var matchO = !occ || r.occasion === occ;
+        var matchG = !guests || r.guests === guests;
+        return matchQ && matchO && matchG;
+      });
+
+      sortFiltered();
+      updateStats();
+      renderTable();
+    }
+
+    function sortBy(key) {
+      currentSort.dir = currentSort.key === key ? currentSort.dir * -1 : 1;
+      currentSort.key = key;
+      sortFiltered();
+      renderTable();
+    }
+
+    function sortFiltered() {
+      var k = currentSort.key, d = currentSort.dir;
+      filtered.sort(function (a, b) {
+        var av = (a[k] || '').toString().toLowerCase();
+        var bv = (b[k] || '').toString().toLowerCase();
+        return av < bv ? -d : av > bv ? d : 0;
+      });
+    }
+
+    function updateStats() {
+      document.getElementById('statTotal').textContent = reservations.length;
+
+      var today = new Date().toDateString();
+      var todayCount = reservations.filter(function (r) {
+        return new Date(r.id).toDateString() === today;
+      }).length;
+      document.getElementById('statToday').textContent = todayCount;
+
+      var guestMap = { '1 — 2 guests': 1.5, '3 — 4 guests': 3.5, '5 — 8 guests': 6.5, '9 — 15 guests': 12, 'Private Event (16+)': 16 };
+      var total = 0, count = 0;
+      reservations.forEach(function (r) {
+        if (guestMap[r.guests]) { total += guestMap[r.guests]; count++; }
+      });
+      document.getElementById('statGuests').textContent = count ? (total / count).toFixed(1) : '—';
+
+      var occCount = {};
+      reservations.forEach(function (r) { if (r.occasion) occCount[r.occasion] = (occCount[r.occasion] || 0) + 1; });
+      var topOcc = Object.keys(occCount).sort(function (a, b) { return occCount[b] - occCount[a]; })[0] || '—';
+      document.getElementById('statTop').textContent = topOcc;
+    }
+
+    function renderTable() {
+      var tbody = document.getElementById('dashBody');
+      var empty = document.getElementById('dashEmpty');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) { empty.style.display = 'block'; return; }
+      empty.style.display = 'none';
+
+      filtered.forEach(function (r, i) {
+        var tr = document.createElement('tr');
+        var badges = r.prefs.map(function (p) { return '<span class="badge">' + esc(p) + '</span>'; }).join(' ');
+        tr.innerHTML =
+          '<td class="td-num">' + (i + 1) + '</td>' +
+          '<td class="td-name">' + esc(r.name) + '</td>' +
+          '<td>' + esc(r.age || '—') + '</td>' +
+          '<td>' + esc(r.gender) + '</td>' +
+          '<td class="td-email">' + esc(r.email) + '</td>' +
+          '<td>' + esc(r.phone) + '</td>' +
+          '<td>' + esc(r.guests || '—') + '</td>' +
+          '<td>' + esc(r.occasion || '—') + '</td>' +
+          '<td>' + badges + '</td>' +
+          '<td class="td-time">' + esc(r.time) + '</td>' +
+          '<td><button class="btn-view" onclick="openModal(' + r.id + ')">Details</button> <button class="btn-del" onclick="deleteOne(' + r.id + ')">Delete</button></td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deleteOne(id) {
+      if (!confirm('Delete this reservation?')) return;
+      reservations = reservations.filter(function (r) { return r.id !== id; });
+      persistToStorage();
+      applyFilters();
+    }
+
+    function clearAll() {
+      if (!confirm('Delete ALL reservations? This cannot be undone.')) return;
+      reservations = [];
+      persistToStorage();
+      applyFilters();
+    }
+
+    function openModal(id) {
+      var r = reservations.find(function (x) { return x.id === id; });
+      if (!r) return;
+      document.getElementById('modalContent').innerHTML =
+        '<div class="modal-row"><span>Name</span><strong>' + esc(r.name) + '</strong></div>' +
+        '<div class="modal-row"><span>Age</span><strong>' + esc(r.age || '—') + '</strong></div>' +
+        '<div class="modal-row"><span>Gender</span><strong>' + esc(r.gender) + '</strong></div>' +
+        '<div class="modal-row"><span>Email</span><strong>' + esc(r.email) + '</strong></div>' +
+        '<div class="modal-row"><span>Phone</span><strong>' + esc(r.phone) + '</strong></div>' +
+        '<div class="modal-row"><span>Party Size</span><strong>' + esc(r.guests || '—') + '</strong></div>' +
+        '<div class="modal-row"><span>Occasion</span><strong>' + esc(r.occasion || '—') + '</strong></div>' +
+        '<div class="modal-row"><span>Preferences</span><strong>' + esc(r.prefs.join(', ')) + '</strong></div>' +
+        '<div class="modal-row"><span>Submitted</span><strong>' + esc(r.time) + '</strong></div>' +
+        (r.msg ? '<div class="modal-msg">' + esc(r.msg) + '</div>' : '');
+      document.getElementById('modalOverlay').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

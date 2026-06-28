@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zesty Bites</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">Zesty <span>Bites</span></h1>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="contact.html" class="nav-cta">Reserve a Table</a></li>
+        <li id="authNavItem"></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Lahore's Favorite Fast Food</p>
+      <h2>Craving Something<br><span>Delicious?</span></h2>
+      <p class="hero-sub">You are in exactly the right place.</p>
+      <div class="hero-actions">
+        <a href="#menu"><button class="btn-primary">Explore Menu</button></a>
+        <a href="contact.html"><button class="btn-ghost">Reserve a Table</button></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section about-section">
+    <div class="about-inner">
+      <div class="about-badge">Our Story</div>
+      <h2 class="section-title">Bold Flavour. No Compromise.</h2>
+      <p class="about-text">
+        At Zesty Bites, we believe fast food should be flavorful, fresh, and satisfying.
+        Our menu is designed for food lovers who want great taste without long waits.
+      </p>
+      <p class="about-text">
+        From crispy burgers and spicy chicken to crunchy fries and zesty snacks, we bring
+        fast food that feels premium but stays affordable. Every bite is a burst of flavor.
+        Every order is made with care.
+      </p>
+      <div class="about-stats">
+        <div class="stat"><span class="stat-num">25+</span><span class="stat-label">Menu Items</span></div>
+        <div class="stat"><span class="stat-num">4.8★</span><span class="stat-label">Avg Rating</span></div>
+        <div class="stat"><span class="stat-num">3yr</span><span class="stat-label">Serving Lahore</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-section">
+    <div class="section-header">
+      <div class="about-badge">Our Specials</div>
+      <h2 class="section-title">What We Do Best</h2>
+    </div>
+
+    <div class="menu-filter">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="burger">Burgers</button>
+      <button class="filter-btn" data-cat="fastfood">Fast Food</button>
+      <button class="filter-btn" data-cat="snacks">Snacks</button>
+      <button class="filter-btn" data-cat="pasta">Pasta</button>
+      <button class="filter-btn" data-cat="drinks">Drinks</button>
+    </div>
+
+    <div class="menu-container" id="menuGrid">
+
+      <!-- BURGERS -->
+      <div class="card" data-cat="burger">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Zinger Burger">
+          <span class="card-tag">Bestseller</span>
+        </div>
+        <div class="card-body">
+          <h3>Zinger Burger</h3>
+          <p>Juicy, spicy, and crafted for flavor lovers</p>
+          <div class="card-footer"><span class="card-price">$5</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="burger">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=400&q=80" alt="Grilled Burger">
+        </div>
+        <div class="card-body">
+          <h3>Grilled Burger</h3>
+          <p>Smoky grilled flavor in every satisfying bite</p>
+          <div class="card-footer"><span class="card-price">$6</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="burger">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&q=80" alt="Cheese Burger">
+        </div>
+        <div class="card-body">
+          <h3>Cheese Burger</h3>
+          <p>A classic taste, made extra delicious with melted cheese</p>
+          <div class="card-footer"><span class="card-price">$4</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="burger">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400&q=80" alt="Double Smash Burger">
+          <span class="card-tag">New</span>
+        </div>
+        <div class="card-body">
+          <h3>Double Smash Burger</h3>
+          <p>Two smashed patties, special sauce, extra everything</p>
+          <div class="card-footer"><span class="card-price">$9</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="burger">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551615593-ef5fe247e8f7?w=400&q=80" alt="BBQ Bacon Burger">
+        </div>
+        <div class="card-body">
+          <h3>BBQ Burger</h3>
+          <p>Tangy BBQ sauce, caramelised onions, smoky flavour</p>
+          <div class="card-footer"><span class="card-price">$7</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="burger">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400&q=80" alt="Mushroom Swiss Burger">
+        </div>
+        <div class="card-body">
+          <h3>Mushroom Swiss Burger</h3>
+          <p>Sauteed mushrooms with rich Swiss cheese on a brioche bun</p>
+          <div class="card-footer"><span class="card-price">$7</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <!-- FAST FOOD -->
+      <div class="card" data-cat="fastfood">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Pizza">
+          <span class="card-tag">Popular</span>
+        </div>
+        <div class="card-body">
+          <h3>Pizza</h3>
+          <p>Golden crust, rich toppings, and irresistible taste</p>
+          <div class="card-footer"><span class="card-price">$8</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="fastfood">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1540713434306-58505cf1b6fc?w=400&q=80" alt="Chicken Wrap">
+        </div>
+        <div class="card-body">
+          <h3>Chicken Wrap</h3>
+          <p>Crispy chicken Caesar wrap, packed with flavour</p>
+          <div class="card-footer"><span class="card-price">$5</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="fastfood">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1610614819513-58e34989848b?w=400&q=80" alt="Hot Dog">
+          <span class="card-tag">New</span>
+        </div>
+        <div class="card-body">
+          <h3>Loaded Hot Dog</h3>
+          <p>Grilled frank, mustard, onions, and our zesty relish</p>
+          <div class="card-footer"><span class="card-price">$4</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="fastfood">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=400&q=80" alt="Club Sandwich">
+        </div>
+        <div class="card-body">
+          <h3>Club Sandwich</h3>
+          <p>Triple-layered toasted sandwich with chicken and veggies</p>
+          <div class="card-footer"><span class="card-price">$5</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="fastfood">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1619739103924-edd3bba0d65c?w=400&q=80" alt="Shawarma">
+        </div>
+        <div class="card-body">
+          <h3>Chicken Shawarma</h3>
+          <p>Marinated chicken, garlic sauce, pickles in warm flatbread</p>
+          <div class="card-footer"><span class="card-price">$5</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="fastfood">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" alt="BBQ Pizza">
+        </div>
+        <div class="card-body">
+          <h3>BBQ Chicken Pizza</h3>
+          <p>Smoky BBQ base, grilled chicken, bell peppers</p>
+          <div class="card-footer"><span class="card-price">$10</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <!-- SNACKS -->
+      <div class="card" data-cat="snacks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80" alt="Crispy Fries">
+        </div>
+        <div class="card-body">
+          <h3>Crispy Fries</h3>
+          <p>Golden, crispy, and perfectly salted</p>
+          <div class="card-footer"><span class="card-price">$2</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="snacks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=400&q=80" alt="Crispy Chicken">
+        </div>
+        <div class="card-body">
+          <h3>Crispy Chicken</h3>
+          <p>Crunchy on the outside, juicy on the inside</p>
+          <div class="card-footer"><span class="card-price">$4</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="snacks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1527515545081-5db817172677?w=400&q=80" alt="Onion Rings">
+          <span class="card-tag">Popular</span>
+        </div>
+        <div class="card-body">
+          <h3>Onion Rings</h3>
+          <p>Beer-battered rings with a crispy golden crunch</p>
+          <div class="card-footer"><span class="card-price">$3</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="snacks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=400&q=80" alt="Chicken Nuggets">
+        </div>
+        <div class="card-body">
+          <h3>Chicken Nuggets</h3>
+          <p>6-piece golden nuggets with your choice of dipping sauce</p>
+          <div class="card-footer"><span class="card-price">$4</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="snacks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&q=80" alt="Loaded Fries">
+          <span class="card-tag">New</span>
+        </div>
+        <div class="card-body">
+          <h3>Loaded Cheese Fries</h3>
+          <p>Fries smothered in nacho cheese sauce and jalapenos</p>
+          <div class="card-footer"><span class="card-price">$4</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="snacks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80" alt="Samosa">
+        </div>
+        <div class="card-body">
+          <h3>Desi Samosa Plate</h3>
+          <p>Flaky pastry filled with spiced potato, served with chutney</p>
+          <div class="card-footer"><span class="card-price">$3</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <!-- PASTA -->
+      <div class="card" data-cat="pasta">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=400&q=80" alt="Spaghetti">
+        </div>
+        <div class="card-body">
+          <h3>Spaghetti Bolognese</h3>
+          <p>Authentic slow-cooked meat sauce in every twirl</p>
+          <div class="card-footer"><span class="card-price">$3</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pasta">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80" alt="Red Sauce Pasta">
+        </div>
+        <div class="card-body">
+          <h3>Red Sauce Pasta</h3>
+          <p>Rich tomato sauce, tender penne, pure delight</p>
+          <div class="card-footer"><span class="card-price">$4</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pasta">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=400&q=80" alt="Creamy Alfredo">
+          <span class="card-tag">Popular</span>
+        </div>
+        <div class="card-body">
+          <h3>Chicken Alfredo</h3>
+          <p>Creamy parmesan sauce with grilled chicken strips</p>
+          <div class="card-footer"><span class="card-price">$6</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pasta">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400&q=80" alt="Pesto Pasta">
+        </div>
+        <div class="card-body">
+          <h3>Pesto Fusilli</h3>
+          <p>Fresh basil pesto tossed with fusilli and cherry tomatoes</p>
+          <div class="card-footer"><span class="card-price">$5</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pasta">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&q=80" alt="Lasagna">
+          <span class="card-tag">New</span>
+        </div>
+        <div class="card-body">
+          <h3>Baked Lasagna</h3>
+          <p>Layers of pasta, rich meat sauce, and bubbling cheese</p>
+          <div class="card-footer"><span class="card-price">$7</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="pasta">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&q=80" alt="Arrabbiata">
+        </div>
+        <div class="card-body">
+          <h3>Spicy Arrabbiata</h3>
+          <p>Fiery chilli tomato sauce, rigatoni, fresh basil</p>
+          <div class="card-footer"><span class="card-price">$5</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="card" data-cat="drinks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=400&q=80" alt="Fresh Lemonade">
+          <span class="card-tag">Popular</span>
+        </div>
+        <div class="card-body">
+          <h3>Fresh Lemonade</h3>
+          <p>Hand-squeezed lemon, mint, and a hint of sea salt</p>
+          <div class="card-footer"><span class="card-price">$2</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="drinks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=400&q=80" alt="Oreo Milkshake">
+        </div>
+        <div class="card-body">
+          <h3>Oreo Milkshake</h3>
+          <p>Thick blended Oreo shake topped with whipped cream</p>
+          <div class="card-footer"><span class="card-price">$4</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="drinks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=400&q=80" alt="Iced Tea">
+        </div>
+        <div class="card-body">
+          <h3>Peach Iced Tea</h3>
+          <p>Chilled black tea with a sweet peach burst</p>
+          <div class="card-footer"><span class="card-price">$2</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="drinks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&q=80" alt="Strawberry Smoothie">
+          <span class="card-tag">New</span>
+        </div>
+        <div class="card-body">
+          <h3>Strawberry Smoothie</h3>
+          <p>Blended fresh strawberries with yoghurt and honey</p>
+          <div class="card-footer"><span class="card-price">$3</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="drinks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Cold Brew Coffee">
+        </div>
+        <div class="card-body">
+          <h3>Cold Brew Coffee</h3>
+          <p>12-hour steeped cold brew, smooth and bold</p>
+          <div class="card-footer"><span class="card-price">$3</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="drinks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=400&q=80" alt="Mango Lassi">
+        </div>
+        <div class="card-body">
+          <h3>Mango Lassi</h3>
+          <p>Chilled desi mango blended with creamy yoghurt</p>
+          <div class="card-footer"><span class="card-price">$3</span><a href="contact.html"><button class="btn-order">Order</button></a></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="pricing" class="section pricing-section">
+    <div class="section-header">
+      <div class="about-badge">Pricing</div>
+      <h2 class="section-title">Simple, Honest Prices</h2>
+    </div>
+    <table class="info-table">
+      <thead>
+        <tr><th>Item</th><th>Category</th><th>Price</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Zinger Burger</td><td>Burger</td><td>$5</td></tr>
+        <tr><td>Cheese Burger</td><td>Burger</td><td>$4</td></tr>
+        <tr><td>Grilled Burger</td><td>Burger</td><td>$6</td></tr>
+        <tr><td>Double Smash Burger</td><td>Burger</td><td>$9</td></tr>
+        <tr><td>BBQ Burger</td><td>Burger</td><td>$7</td></tr>
+        <tr><td>Mushroom Swiss Burger</td><td>Burger</td><td>$7</td></tr>
+        <tr><td>Pizza</td><td>Fast Food</td><td>$8</td></tr>
+        <tr><td>BBQ Chicken Pizza</td><td>Fast Food</td><td>$10</td></tr>
+        <tr><td>Chicken Wrap</td><td>Fast Food</td><td>$5</td></tr>
+        <tr><td>Loaded Hot Dog</td><td>Fast Food</td><td>$4</td></tr>
+        <tr><td>Club Sandwich</td><td>Fast Food</td><td>$5</td></tr>
+        <tr><td>Chicken Shawarma</td><td>Fast Food</td><td>$5</td></tr>
+        <tr><td>Spaghetti Bolognese</td><td>Pasta</td><td>$3</td></tr>
+        <tr><td>Red Sauce Pasta</td><td>Pasta</td><td>$4</td></tr>
+        <tr><td>Chicken Alfredo</td><td>Pasta</td><td>$6</td></tr>
+        <tr><td>Pesto Fusilli</td><td>Pasta</td><td>$5</td></tr>
+        <tr><td>Baked Lasagna</td><td>Pasta</td><td>$7</td></tr>
+        <tr><td>Spicy Arrabbiata</td><td>Pasta</td><td>$5</td></tr>
+        <tr><td>Crispy Fries</td><td>Snacks</td><td>$2</td></tr>
+        <tr><td>Crispy Chicken</td><td>Snacks</td><td>$4</td></tr>
+        <tr><td>Onion Rings</td><td>Snacks</td><td>$3</td></tr>
+        <tr><td>Chicken Nuggets</td><td>Snacks</td><td>$4</td></tr>
+        <tr><td>Loaded Cheese Fries</td><td>Snacks</td><td>$4</td></tr>
+        <tr><td>Desi Samosa Plate</td><td>Snacks</td><td>$3</td></tr>
+        <tr><td>Fresh Lemonade</td><td>Drinks</td><td>$2</td></tr>
+        <tr><td>Oreo Milkshake</td><td>Drinks</td><td>$4</td></tr>
+        <tr><td>Peach Iced Tea</td><td>Drinks</td><td>$2</td></tr>
+        <tr><td>Strawberry Smoothie</td><td>Drinks</td><td>$3</td></tr>
+        <tr><td>Cold Brew Coffee</td><td>Drinks</td><td>$3</td></tr>
+        <tr><td>Mango Lassi</td><td>Drinks</td><td>$3</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-inner">
+      <h2>Ready to dine with us?</h2>
+      <p>Reserve your table online in under a minute.</p>
+      <a href="contact.html"><button class="btn-primary">Reserve a Table</button></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h2 class="logo">Zesty <span>Bites</span></h2>
+        <p>Bold flavour. No compromise.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-info">
+        <p>12 Food Street, Gulberg III, Lahore</p>
+        <p>+92 4235 001234</p>
+        <p>zesty@bites.pk</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Zesty Bites. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    window.addEventListener('DOMContentLoaded', function() { authApplyNavbar(); });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        cards.forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

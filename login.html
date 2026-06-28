@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zesty Bites — Sign In</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <h1 class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">Zesty <span>Bites</span></a></h1>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="contact.html" class="nav-cta">Reserve a Table</a></li>
+        <li id="authNavItem"></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+    </nav>
+  </header>
+
+  <div class="login-page-wrap">
+    <div class="login-card">
+
+      <div class="login-logo">Zesty <span>Bites</span></div>
+
+      <!-- TAB SWITCHER -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabSignin" onclick="showTab('signin')">Sign In</button>
+        <button class="auth-tab"        id="tabSignup" onclick="showTab('signup')">Register</button>
+      </div>
+
+      <!-- ======= SIGN IN FORM ======= -->
+      <div id="signinForm">
+        <h2 class="login-title">Welcome back</h2>
+        <p class="login-sub">Enter your credentials to continue</p>
+
+        <div class="field" id="si-user">
+          <label>Username</label>
+          <input type="text" id="siUsername" placeholder="Your username" autocomplete="username">
+          <div class="err-msg">Please enter your username.</div>
+        </div>
+
+        <div class="field" id="si-pass">
+          <label>Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="siPassword" placeholder="Your password"
+                   autocomplete="current-password"
+                   onkeydown="if(event.key==='Enter') doLogin()">
+            <button class="pass-toggle" onclick="togglePass('siPassword')" type="button">&#128065;</button>
+          </div>
+          <div class="err-msg">Please enter your password.</div>
+        </div>
+
+        <div class="login-error" id="siError" style="display:none;">
+          Incorrect username or password. Please try again.
+        </div>
+
+        <button class="submit-btn" onclick="doLogin()">Sign In</button>
+
+        <p class="login-footer-note">
+          No account yet? <a href="#" onclick="showTab('signup'); return false;">Register here.</a>
+        </p>
+      </div>
+
+      <!-- ======= REGISTER FORM ======= -->
+      <div id="signupForm" style="display:none;">
+        <h2 class="login-title">Create account</h2>
+        <p class="login-sub">Register to manage your reservations</p>
+
+        <div class="field" id="su-name">
+          <label>Full Name <span class="required-star">*</span></label>
+          <input type="text" id="suName" placeholder="Your full name">
+          <div class="err-msg">Please enter your name.</div>
+        </div>
+
+        <div class="field" id="su-user">
+          <label>Username <span class="required-star">*</span></label>
+          <input type="text" id="suUsername" placeholder="Choose a username (no spaces)">
+          <div class="err-msg" id="suUserErr">Please choose a username.</div>
+        </div>
+
+        <div class="field" id="su-pass">
+          <label>Password <span class="required-star">*</span></label>
+          <div class="pass-wrap">
+            <input type="password" id="suPassword" placeholder="At least 6 characters">
+            <button class="pass-toggle" onclick="togglePass('suPassword')" type="button">&#128065;</button>
+          </div>
+          <div class="err-msg">Password must be at least 6 characters.</div>
+        </div>
+
+        <div class="field" id="su-confirm">
+          <label>Confirm Password <span class="required-star">*</span></label>
+          <div class="pass-wrap">
+            <input type="password" id="suConfirm" placeholder="Repeat your password"
+                   onkeydown="if(event.key==='Enter') doRegister()">
+            <button class="pass-toggle" onclick="togglePass('suConfirm')" type="button">&#128065;</button>
+          </div>
+          <div class="err-msg">Passwords do not match.</div>
+        </div>
+
+        <div class="login-error" id="suError" style="display:none;"></div>
+        <div class="login-success" id="suSuccess" style="display:none;">
+          Account created! Signing you in…
+        </div>
+
+        <button class="submit-btn" onclick="doRegister()">Create Account</button>
+
+        <p class="login-footer-note">
+          Already have an account? <a href="#" onclick="showTab('signin'); return false;">Sign in.</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      authApplyNavbar();
+
+      var session = authGetSession();
+      if (session) {
+        window.location.href = session.role === 'admin' ? 'dashboard.html' : 'index.html';
+        return;
+      }
+
+      /* If redirected here from register.html tab param */
+      if (new URLSearchParams(window.location.search).get('tab') === 'signup') {
+        showTab('signup');
+      }
+
+      document.getElementById('hamburger').addEventListener('click', function () {
+        document.querySelector('.nav-links').classList.toggle('open');
+      });
+    });
+
+    /* ---- TAB SWITCH ---- */
+    function showTab(tab) {
+      var isSignin = tab === 'signin';
+      document.getElementById('signinForm').style.display = isSignin ? 'block' : 'none';
+      document.getElementById('signupForm').style.display = isSignin ? 'none'  : 'block';
+      document.getElementById('tabSignin').classList.toggle('active', isSignin);
+      document.getElementById('tabSignup').classList.toggle('active', !isSignin);
+      clearErrors();
+    }
+
+    /* ---- SIGN IN ---- */
+    function doLogin() {
+      var u = document.getElementById('siUsername').value.trim();
+      var p = document.getElementById('siPassword').value;
+      var valid = true;
+
+      setField('si-user', u !== ''); if (!u) valid = false;
+      setField('si-pass', p !== ''); if (!p) valid = false;
+      if (!valid) return;
+
+      var session = authLogin(u, p);
+      if (!session) {
+        document.getElementById('siError').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('siError').style.display = 'none';
+      var next = new URLSearchParams(window.location.search).get('next');
+      window.location.href = session.role === 'admin' ? (next || 'dashboard.html') : 'index.html';
+    }
+
+    /* ---- REGISTER ---- */
+    function doRegister() {
+      var name    = document.getElementById('suName').value.trim();
+      var user    = document.getElementById('suUsername').value.trim();
+      var pass    = document.getElementById('suPassword').value;
+      var confirm = document.getElementById('suConfirm').value;
+      var valid   = true;
+
+      setField('su-name',    name !== '');     if (!name)    valid = false;
+      setField('su-user',    user !== '');     if (!user)    valid = false;
+      setField('su-pass',    pass.length >= 6); if (pass.length < 6) valid = false;
+      setField('su-confirm', pass === confirm && confirm !== '');
+      if (pass !== confirm || confirm === '') valid = false;
+
+      if (!valid) return;
+
+      /* username must have no spaces */
+      if (/\s/.test(user)) {
+        setField('su-user', false);
+        document.getElementById('suUserErr').textContent = 'Username cannot contain spaces.';
+        return;
+      }
+
+      var err = authRegister(user, pass, name);
+      if (err) {
+        document.getElementById('suError').textContent = err;
+        document.getElementById('suError').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('suError').style.display   = 'none';
+      document.getElementById('suSuccess').style.display = 'block';
+
+      /* Auto login after short delay */
+      setTimeout(function () {
+        var session = authLogin(user, pass);
+        window.location.href = session ? 'index.html' : 'login.html';
+      }, 1000);
+    }
+
+    /* ---- HELPERS ---- */
+    function setField(id, isValid) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (isValid) { el.classList.remove('invalid'); } else { el.classList.add('invalid'); }
+    }
+
+    function togglePass(inputId) {
+      var inp = document.getElementById(inputId);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function clearErrors() {
+      ['si-user','si-pass','su-name','su-user','su-pass','su-confirm'].forEach(function(id) {
+        var el = document.getElementById(id); if (el) el.classList.remove('invalid');
+      });
+      ['siError','suError','suSuccess'].forEach(function(id) {
+        var el = document.getElementById(id); if (el) el.style.display = 'none';
+      });
+    }
+  </script>
+</body>
+</html>

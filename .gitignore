@@ -1,0 +1,25 @@
+# ============================================
+# Zesty Bites — .gitignore
+# ============================================
+
+# AUTH FILE — contains credentials, never push this
+auth.js
+
+# PHP config with DB password
+# api.php   # uncomment this too if you store real DB creds in it
+
+# Node / npm (if you ever add a build step)
+node_modules/
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.local

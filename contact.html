@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zesty Bites | Reserve a Table</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <h1 class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">Zesty <span>Bites</span></a></h1>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="contact.html" class="nav-cta active-page">Reserve a Table</a></li>
+        <li id="authNavItem"></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+    </nav>
+  </header>
+
+  <div class="contact-page-hero">
+    <p class="hero-eyebrow">We'd love to have you</p>
+    <h2>Reserve a Table</h2>
+    <p>Fill in the form and we'll confirm your booking within the hour.</p>
+  </div>
+
+  <section class="contact-wrap">
+
+    <div class="info-panel">
+      <h2>Find Us</h2>
+
+      <div class="info-block">
+        <div class="info-block-title">Address</div>
+        <p>12 Food Street<br>Gulberg III, Lahore<br>Punjab, Pakistan</p>
+      </div>
+
+      <div class="info-block">
+        <div class="info-block-title">Call to Reserve</div>
+        <p><a href="tel:+924235001234">+92 3284966356</a></p>
+      </div>
+
+      <div class="info-block">
+        <div class="info-block-title">Email</div>
+        <p><a href="mailto:zesty@bites.pk">zesty@bites.pk</a></p>
+      </div>
+
+      <hr class="divider">
+
+      <div class="info-block">
+        <div class="info-block-title">Opening Hours</div>
+        <div class="hours-grid">
+          <span class="day">Mon — Thu</span><span>12:00 — 22:00</span>
+          <span class="day">Fri — Sat</span><span>12:00 — 23:00</span>
+          <span class="day">Sunday</span><span>13:00 — 22:00</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="info-block">
+        <div class="info-block-title">Private Events</div>
+        <p>We host private dining, corporate events, and wedding receptions. Call us to discuss your event.</p>
+      </div>
+    </div>
+
+    <div class="form-panel">
+      <h2>Send a Message</h2>
+
+      <div class="form-row">
+        <div class="field" id="f-name">
+          <label>Full Name <span class="required-star">*</span></label>
+          <input type="text" id="inp-name" placeholder="Your full name">
+          <div class="err-msg">Please enter your name.</div>
+        </div>
+        <div class="field" id="f-age">
+          <label>Age</label>
+          <input type="number" id="inp-age" placeholder="Your age" min="1">
+          <div class="err-msg">Please enter a valid age.</div>
+        </div>
+      </div>
+
+      <div class="field" id="f-email">
+        <label>Email Address <span class="required-star">*</span></label>
+        <input type="email" id="inp-email" placeholder="you@example.com">
+        <div class="err-msg">Please enter a valid email address.</div>
+      </div>
+
+      <div class="field" id="f-phone">
+        <label>Phone (optional)</label>
+        <input type="tel" id="inp-phone" placeholder="+92 300 0000000">
+      </div>
+
+      <div class="form-row">
+        <div class="field" id="f-guests">
+          <label>Party Size</label>
+          <select id="inp-guests">
+            <option value="">Select guests</option>
+            <option>1 — 2 guests</option>
+            <option>3 — 4 guests</option>
+            <option>5 — 8 guests</option>
+            <option>9 — 15 guests</option>
+            <option>Private Event (16+)</option>
+          </select>
+        </div>
+        <div class="field" id="f-occasion">
+          <label>Occasion</label>
+          <select id="inp-occasion">
+            <option value="">Select occasion</option>
+            <option>Casual Dinner</option>
+            <option>Anniversary</option>
+            <option>Birthday</option>
+            <option>Business Lunch</option>
+            <option>Wedding / Event</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="f-gender">
+        <label>Gender <span class="required-star">*</span></label>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="gender" value="Male"> Male</label>
+          <label class="radio-label"><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+        <div class="err-msg">Please select your gender.</div>
+      </div>
+
+      <div class="field" id="f-prefs">
+        <label>Dietary Preferences <span class="required-star">*</span></label>
+        <div class="checkbox-group">
+          <label class="check-label"><input type="checkbox" name="pref" value="Vegetarian"> Vegetarian</label>
+          <label class="check-label"><input type="checkbox" name="pref" value="Extra Spicy"> Extra Spicy</label>
+          <label class="check-label"><input type="checkbox" name="pref" value="Gluten-Free"> Gluten-Free</label>
+          <label class="check-label"><input type="checkbox" name="pref" value="No Restrictions"> No Restrictions</label>
+        </div>
+        <div class="err-msg">Please select at least one dietary preference.</div>
+      </div>
+
+      <div class="field">
+        <label>Message / Special Request</label>
+        <textarea id="inp-msg" rows="4" placeholder="Tell us about your visit, any allergies, or special arrangements…"></textarea>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">Reserve &amp; Send Message</button>
+    </div>
+
+  </section>
+
+  <div class="toast" id="toast">✓ Reservation submitted successfully!</div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h2 class="logo">Zesty <span>Bites</span></h2>
+        <p>Bold flavour. No compromise.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#menu">Menu</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-info">
+        <p>12 Food Street, Gulberg III, Lahore</p>
+        <p>+92 3284966356</p>
+        <p>zesty@bites.pk</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Zesty Bites. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    window.addEventListener('DOMContentLoaded', function() { authApplyNavbar(); });
+  </script>
+</body>
+</html>
